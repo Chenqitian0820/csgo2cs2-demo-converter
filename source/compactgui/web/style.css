@@ -1,0 +1,62 @@
+:root{color-scheme:light;--ink:#212630;--muted:#747b87;--line:#e5e7eb;--field:#f7f8fa;--blue:#3864d9;--canvas:#f3f4f7;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+.app{max-width:768px;margin:0 auto;padding:34px 34px 26px}
+.header{display:flex;align-items:center;gap:14px;margin:0 0 25px;padding:0 1px}
+.app-icon{width:58px;height:58px;flex:none}
+.heading{min-width:0;flex:1}
+h1{margin:0 0 4px;font-size:26px;font-weight:650;letter-spacing:-.9px;line-height:1.15}
+.heading p{margin:0;color:var(--muted);font-size:14px;font-weight:500}
+.arrow{color:#a1a9b6;padding:0 2px}
+.help{color:var(--muted);font-size:13px;text-decoration:none;padding:10px 4px}
+.help:hover{color:var(--blue)}
+.card{background:var(--white);border:1px solid #e3e5ea;border-radius:16px;box-shadow:0 1px 3px #1b2b4a06}
+.files{padding:4px 24px 0}
+.file-row{padding:18px 0 17px;border-bottom:1px solid var(--line)}
+.file-row label{display:flex;align-items:center;gap:9px;margin-bottom:11px;font-weight:600;font-size:14px}
+.file-row label span{font-family:"Segoe UI",sans-serif;font-size:11px;letter-spacing:.3px;color:#8991a0;font-weight:600}
+.field-group{display:flex;align-items:stretch;gap:8px;min-width:0}
+input,select,button{font:inherit}
+input:not([type=checkbox]),select{min-width:0;border:1px solid #e3e6ec;border-radius:8px;background:var(--field);color:var(--ink);padding:0 12px;height:42px;outline:none}
+.field-group input{flex:1;width:0}
+input::placeholder{color:#747b87}
+input:focus,select:focus{border-color:#7395ee;box-shadow:0 0 0 3px #3864d91a}
+button{white-space:nowrap;cursor:pointer;border:1px solid transparent;border-radius:8px;padding:0 13px;min-height:40px;transition:background .12s ease,color .12s ease}
+button:disabled{opacity:.52;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #7094ec;outline-offset:3px}
+.secondary{background:#fff;border-color:#e1e4eb;color:#474f5d;font-weight:500}
+.secondary:not(:disabled):hover{background:#f2f4f8}
+.find{color:var(--blue)}
+.primary{background:var(--blue);color:#fff;font-weight:600;min-width:142px;min-height:44px;box-shadow:0 2px 4px #3864d923}
+.primary:not(:disabled):hover{background:#2b55c3}
+.primary span{margin-left:10px;font-size:16px}
+details summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;min-height:58px;user-select:none;font-weight:600}
+details summary::-webkit-details-marker{display:none}
+.summary-value{font-size:12px;font-weight:400;color:#747b87;margin-left:auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chevron{width:7px;height:7px;flex:none;border-right:1.5px solid #7e8796;border-bottom:1.5px solid #7e8796;transform:rotate(45deg);margin:0 3px 4px 4px}
+details[open]>.chevron,details[open]>summary .chevron{transform:rotate(225deg);margin-bottom:0;margin-top:3px}
+.settings-body{padding:0 0 20px;display:grid;gap:12px}
+.setting-row{display:grid;grid-template-columns:116px 1fr;align-items:center;gap:12px;color:#596171}
+.setting-row input,.setting-row select{width:100%}
+.check{display:flex;align-items:center;gap:7px;color:#596171;font-size:13px}
+.check input{accent-color:var(--blue);width:16px;height:16px}
+.actions{display:flex;align-items:center;gap:9px;margin:19px 0 15px}
+.status{display:flex;align-items:center;gap:9px;flex:1;min-width:0;font-size:13px;color:#737b87;line-height:1.5}
+.status-dot{width:7px;height:7px;background:#98a3b6;border-radius:100%;flex:none}
+.status-dot.running{background:var(--blue)}
+.status-dot.success{background:#329260}
+.status-dot.error{background:#d05050}
+.status span:last-child{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.progress{height:3px;border-radius:20px;background:#e2e7ef;overflow:hidden;margin:-4px 0 14px}
+.progress div{width:36%;height:100%;background:var(--blue);border-radius:20px;animation:activity 1.5s infinite ease-in-out}
+@keyframes activity{from{transform:translateX(-110%)}to{transform:translateX(390%)}}
+.logs{padding:0 24px}
+.logs summary{min-height:54px}
+.log-content{padding-bottom:16px}
+.log-tools{display:flex;justify-content:flex-end;margin-bottom:8px}
+.log-tools button{min-height:31px;font-size:12px}
+pre{margin:0;background:var(--field);border:1px solid #e3e6ec;border-radius:8px;min-height:100px;max-height:250px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;font:12px/1.6 Consolas,"Noto Sans Mono CJK SC",monospace;color:#4c5768}
+footer{display:flex;justify-content:space-between;padding:17px 1px 0;color:#747b87;font-size:11px}
+.hidden{display:none!important}
+@media(max-width:540px){.app{padding:20px 16px}.files,.logs{padding-left:14px;padding-right:14px}.field-group{gap:5px}.field-group button{padding:0 10px}.find{font-size:12px}.primary{min-width:112px}.actions{flex-wrap:wrap}.status{flex-basis:100%}.actions>.secondary:first-of-type{margin-left:auto}.summary-value{max-width:52%}}
+@media(prefers-reduced-motion:reduce){.progress div{animation:none}}

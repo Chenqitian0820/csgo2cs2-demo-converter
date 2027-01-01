@@ -1,0 +1,24 @@
+{
+  "World": "maps/prefabs/de_dust2/de_dust2_skybox",
+  "Surface": {
+    "Material": "materials/skybox/sky_de_dust2.vmat",
+    "Brightness": 1,
+    "Tint": [255, 255, 255],
+    "Origin": [-2020.0625, -711.03125, 173.40625]
+  },
+  "SkyboxSurface": {
+    "Material": "materials/skybox/sky_de_dust2.vmat",
+    "Brightness": 1,
+    "Tint": [255, 255, 255],
+    "Origin": [5.28125, -416.46875, 216]
+  },
+  "Camera": {
+    "Origin": [-8, -308, 202],
+    "Scale": 16,
+    "FogEnabled": false,
+    "FogColor": [0, 0, 0],
+    "FogEnd": 0,
+    "FogDensity": 1
+  },
+  "Brushes": []
+}

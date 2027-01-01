@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo Converter</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main class="app">
+  <header class="header">
+    <img class="app-icon" src="icon.png" alt="">
+    <div class="heading">
+      <h1>Demo Converter</h1>
+      <p>CS:GO <span class="arrow">→</span> CS2</p>
+    </div>
+    <a class="help" href="#" id="help" title="打开使用说明">帮助</a>
+  </header>
+  <section class="card files" aria-label="录像文件">
+    <div class="file-row">
+      <label for="input">源录像 <span>CS:GO</span></label>
+      <div class="field-group">
+        <input id="input" autocomplete="off" spellcheck="false" placeholder="选择或输入 .dem 文件路径">
+        <button class="secondary" id="pick-input">选择</button>
+      </div>
+    </div>
+    <div class="file-row">
+      <label for="donor">模板录像 <span>CS2</span></label>
+      <div class="field-group">
+        <input id="donor" autocomplete="off" spellcheck="false" placeholder="留空自动匹配">
+        <button class="secondary" id="pick-donor">选择</button>
+        <button class="secondary find" id="find-donor">自动查找</button>
+      </div>
+    </div>
+    <div class="file-row">
+      <label for="output">输出文件</label>
+      <div class="field-group">
+        <input id="output" autocomplete="off" spellcheck="false" placeholder="默认保存在源录像目录">
+        <button class="secondary" id="pick-output">另存为</button>
+      </div>
+    </div>
+    <details class="settings" id="settings">
+      <summary><span>高级设置</span><span class="summary-value" id="settings-summary">自动地图 · 原始检视 · 校验</span><i class="chevron"></i></summary>
+      <div class="settings-body">
+        <div class="setting-row">
+          <label for="map">目标地图</label>
+          <input id="map" placeholder="自动识别" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="setting-row">
+          <label for="inspect">武器检视</label>
+          <select id="inspect">
+            <option value="off">仅原始检视</option>
+            <option value="knife">补全刀具检视</option>
+            <option value="all">补全所有检视</option>
+            <option value="none">关闭所有检视</option>
+          </select>
+        </div>
+        <label class="check"><input type="checkbox" id="verify" checked> 转换后进行结构校验</label>
+      </div>
+    </details>
+  </section>
+  <div class="actions">
+    <div class="status" role="status"><span class="status-dot" id="dot"></span><span id="status">等待选择源录像</span></div>
+    <button class="secondary" id="folder" title="打开输出位置">打开目录</button>
+    <button class="secondary hidden" id="cancel">取消</button>
+    <button class="primary" id="start">开始转换 <span aria-hidden="true">→</span></button>
+  </div>
+  <div id="progress" class="progress hidden" aria-label="正在处理"><div></div></div>
+  <section class="card logs" aria-label="运行日志">
+    <details id="log-details">
+      <summary><span>运行日志</span><span class="summary-value" id="log-hint">暂无记录</span><i class="chevron"></i></summary>
+      <div class="log-content">
+        <div class="log-tools"><button id="copy" class="secondary">复制日志</button></div>
+        <pre id="log" tabindex="0" aria-label="运行日志内容"></pre>
+      </div>
+    </details>
+  </section>
+  <footer><span>v0.1.18</span><span>实验性转换工具 · 请保留原录像</span></footer>
+</main>
+</body>
+</html>
